@@ -54,5 +54,11 @@
   "permalink": "https://www.instagram.com/reel/DgTYuJhxaUg/",
   "intentos": 0,
   "hora_real": "20:01"
+ },
+ "p_1116_bal_dia1": {
+  "ok": false,
+  "error": "video: Error: Media upload has failed with error code 2207076",
+  "intentos": 1,
+  "hora_real": "20:31"
  }
 }
