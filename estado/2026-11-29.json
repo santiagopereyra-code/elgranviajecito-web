@@ -32,5 +32,12 @@
   "error": "video: Error: Media upload has failed with error code 2207076",
   "intentos": 3,
   "hora_real": "11:35"
+ },
+ "p_1120_tan_decision": {
+  "ok": true,
+  "media_id": "18118100441119733",
+  "permalink": "https://www.instagram.com/reel/DgV2wK0hGWo/",
+  "intentos": 0,
+  "hora_real": "19:02"
  }
 }
