@@ -63,9 +63,10 @@
   "hora_real": "20:32"
  },
  "p_1116_mix_cosas": {
-  "ok": false,
-  "error": "video: Error: Media upload has failed with error code 2207076",
+  "ok": true,
+  "media_id": "17995198790861725",
+  "permalink": "https://www.instagram.com/reel/DgYphYhKDk0/",
   "intentos": 1,
-  "hora_real": "21:01"
+  "hora_real": "21:04"
  }
 }
