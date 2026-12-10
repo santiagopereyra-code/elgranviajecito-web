@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="egvpv-fin">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -38,8 +38,8 @@ window.EGV_TRACK={pixel:'166983631414264',ga4:'G-7GQN31LNHP'};
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=DM+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/egv.css?v=12">
-<script>if(Date.now()>=1796094000000)document.documentElement.classList.add("egvpv-fin")</script></head>
+<link rel="stylesheet" href="/assets/egv.css?v=14">
+</head>
 <body>
 <header class="hd"><div class="wrap">
 <a class="logo" href="/" aria-label="El Gran Viajecito, inicio"><img decoding="async" src="/img/logo-blanco.webp" width="281" height="130" alt="El Gran Viajecito"></a>
@@ -50,7 +50,7 @@ window.EGV_TRACK={pixel:'166983631414264',ga4:'G-7GQN31LNHP'};
 <section class="ph-hd on-dark" style="padding-bottom:32px"><div class="wrap"><h1><span class="eyebrow">Pre-reserva · no se cobra nada ahora</span><span class="display">Aplicar para reservar lugar</span></h1></div></section>
 <div class="wrap fm">
 <form class="form pr-f" id="pre-res" novalidate aria-describedby="pr-intro">
-<div class="pr-intro" id="pr-intro"><p><b>Esto es una pre-reserva.</b> Completás tus datos y tu lugar queda apartado<span class="egvpv"> con el precio de preventa (USD 100 menos hasta el 30/11)</span>.</p><p><b>No se cobra nada ahora.</b> Un asesor te escribe por WhatsApp para confirmar tu lugar y coordinar el pago de la seña.</p></div>
+<div class="pr-intro" id="pr-intro"><p><b>Esto es una pre-reserva.</b> Completás tus datos y tu lugar queda apartado.</p><p><b>No se cobra nada ahora.</b> Un asesor te escribe por WhatsApp para confirmar tu lugar y coordinar el pago de la seña.</p></div>
 <p class="pr-req" aria-hidden="true">Todos los campos son obligatorios.</p>
 <h2 class="t pr-h">1. El viaje</h2>
 <div class="fld"><label for="pr-v">Viaje</label><select id="pr-v" name="viaje" required aria-describedby="pr-v-e"><option value="">Elegí el viaje</option><option value="egipto" data-p="2690" data-d="18 – 30 abr 2027">Egipto Total · 18 – 30 abr 2027</option><option value="japon" data-p="3290" data-d="6 – 18 may 2027">Japón Total · 6 – 18 may 2027</option><option value="indonesia-malasia-singapur" data-p="2990" data-d="3 – 20 jun 2027">Indonesia, Malasia y Singapur · 3 – 20 jun 2027</option><option value="bali-relax" data-p="2290" data-d="10 – 24 jul 2027">Bali Relax · 10 – 24 jul 2027</option><option value="tanzania-zanzibar" data-p="3590" data-d="25 sep – 7 oct 2027">Tanzania y Zanzíbar · 25 sep – 7 oct 2027</option><option value="tailandia-camboya" data-p="2890" data-d="17 oct – 1 nov 2027">Tailandia y Camboya · 17 oct – 1 nov 2027</option><option value="india-nepal" data-p="2490" data-d="15 – 29 nov 2027">India y Nepal · 15 – 29 nov 2027</option><option value="filipinas-vietnam" data-p="2990" data-d="5 – 20 feb 2028">Filipinas y Vietnam · 5 – 20 feb 2028</option></select><span class="pr-e" id="pr-v-e"></span></div>
@@ -98,7 +98,7 @@ var EGV_PRERESERVA = {
   if(q&&sel.querySelector('option[value="'+q.replace(/[^a-z-]/g,'')+'"]'))sel.value=q;
   function upd(){var o=sel.selectedOptions[0];if(!o||!o.value){$('pr-name').textContent='Elegí el viaje';$('pr-dates').textContent='';$('pr-price').textContent='—';return;}
     var p=+o.dataset.p;$('pr-name').textContent=o.textContent.split(' · ')[0];$('pr-dates').textContent=o.dataset.d;
-    $('pr-price').innerHTML=pv()?'<s class="egv-old">'+fmt(p)+'</s> '+fmt(p-100)+' <small style="display:block;font-weight:500">preventa hasta el 30/11</small>':fmt(p);}
+    $('pr-price').innerHTML=fmt(p);}
   sel.addEventListener('change',function(){upd();check(sel);});upd();
   pais.addEventListener('change',function(){var o=pais.selectedOptions[0],otro=pais.value==='Otro';poW.hidden=!otro;po.required=otro;
     var c=o&&o.dataset.c;if(c&&(!tel.value.trim()||/^\+\d{0,4}\s?$/.test(tel.value.trim())))tel.value=c+' ';check(pais);});
@@ -123,7 +123,7 @@ var EGV_PRERESERVA = {
     var o=sel.selectedOptions[0],viaje=o.textContent.split(' · ')[0],fechas=o.dataset.d;
     var paisTxt=pais.value==='Otro'?po.value.trim():pais.value;
     var d={Viaje:viaje+' ('+fechas+')',Nombre:f.nombre.value.trim(),Apellido:f.apellido.value.trim(),'País':paisTxt,WhatsApp:tel.value.trim(),Edad:f.edad.value.trim(),Mail:f.mail.value.trim(),
-      Precio:pv()?'Preventa '+fmt(+o.dataset.p-100)+' (lista '+fmt(+o.dataset.p)+')':fmt(+o.dataset.p),Condiciones:'Aceptadas',Pagina:location.href};
+      Precio:fmt(+o.dataset.p),Condiciones:'Aceptadas',Pagina:location.href};
     var msg='Hola! Apliqué en la web para reservar lugar (pre-reserva, sin pago todavía):\n'+Object.keys(d).filter(function(k){return k!=='Pagina';}).map(function(k){return k+': '+d[k];}).join('\n');
     var url='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);
     try{window.open(url,'_blank','noopener');}catch(e){}
@@ -172,6 +172,6 @@ var EGV_PRERESERVA = {
 <p class="cw-note">Respuestas automáticas con la info de la web. Después te sigue uno de nuestros viajeros expertos por WhatsApp.</p>
 <form class="cw-in" id="cwForm"><textarea id="cwTxt" rows="1" placeholder="Escribí tu pregunta…" aria-label="Tu pregunta"></textarea><button type="submit" id="cwSend" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 11.5 21 3l-8.5 18-2.5-7.5z"/></svg></button></form>
 </section>
-<script src="/assets/egv.js?v=20"></script>
+<script src="/assets/egv.js?v=22"></script>
 </body>
 </html>

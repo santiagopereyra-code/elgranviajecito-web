@@ -584,7 +584,7 @@ start();})();
 
 /* 4/11/2026 Opiniones del inicio: el video de testimonios rota entre los 4 (al terminar pasa al siguiente; los botones eligen uno) */
 (function(){document.querySelectorAll('.op-v[data-pl]').forEach(function(w){var v=w.querySelector('video'),L=JSON.parse(w.getAttribute('data-pl')),b=(w.nextElementSibling&&w.nextElementSibling.classList.contains('op-pl'))?w.nextElementSibling.querySelectorAll('button'):[],i=0;
-function set(n,play){i=(n+L.length)%L.length;var fin=document.documentElement.classList.contains('egvpv-fin');v.poster=L[i].p;v.src=(!fin&&L[i].pv)?L[i].pv:L[i].v;b.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');});if(play){var r=v.play();if(r&&r.catch)r.catch(function(){});}}
+function set(n,play){i=(n+L.length)%L.length;var fin=document.documentElement.classList.contains('egvpv-fin');v.poster=L[i].p;v.src=L[i].v;b.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');});if(play){var r=v.play();if(r&&r.catch)r.catch(function(){});}}
 b.forEach(function(x,k){x.addEventListener('click',function(){set(k,true);});});v.addEventListener('ended',function(){set(i+1,true);});set(0,false);});})();
 
 /* WhatsApp con contexto: los botones genéricos ("Estoy mirando los viajes", "Tengo una consulta")
